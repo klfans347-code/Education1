@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrintXpress – Professional Xerox & Print Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ed;
+    --ink: #1a1a1a;
+    --red: #e8200f;
+    --red-dark: #b51a0c;
+    --gray: #8a8680;
+    --paper: #ece9e2;
+    --paper2: #f0ede6;
+    --border: #d4d0c8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 68px;
+    background: var(--black);
+    border-bottom: 3px solid var(--red);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo span {
+    color: var(--red);
+  }
+
+  .nav-logo .dot {
+    width: 8px; height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: blink 1.4s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 10px 22px !important;
+    letter-spacing: 1px !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--red-dark) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 68px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 50%;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 28px,
+      rgba(232,32,15,0.04) 28px,
+      rgba(232,32,15,0.04) 30px
+    );
+  }
+
+  .hero-left {
+    padding: 80px 48px 80px 64px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(232,32,15,0.12);
+    border: 1px solid rgba(232,32,15,0.3);
+    color: var(--red);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 7px 16px;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 8vw, 110px);
+    line-height: 0.92;
+    color: var(--white);
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+  }
+
+  .hero h1 .accent {
+    color: var(--red);
+    display: block;
+  }
+
+  .hero-desc {
+    color: #888;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 400px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    padding: 16px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.2s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  }
+
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid #444;
+    padding: 16px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--white); }
+
+  /* HERO RIGHT - Machine visual */
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    padding: 60px;
+  }
+
+  .machine-visual {
+    width: 320px;
+    height: 400px;
+    position: relative;
+  }
+
+  .machine-body {
+    width: 280px;
+    height: 360px;
+    background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+    border: 2px solid #333;
+    border-radius: 8px 8px 4px 4px;
+    position: relative;
+    margin: 0 auto;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .machine-top-strip {
+    background: var(--red);
+    height: 6px;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .machine-screen {
+    margin: 24px 20px 16px;
+    background: #111;
+    border: 1px solid #333;
+    height: 100px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .screen-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #3af;
+    letter-spacing: 1px;
+    animation: screenScroll 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes screenScroll {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+  }
+
+  .machine-controls {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 0 20px 16px;
+  }
+
+  .ctrl-btn {
+    height: 28px;
+    border-radius: 3px;
+    border: 1px solid #444;
+  }
+
+  .ctrl-btn:nth-child(1) { background: var(--red); }
+  .ctrl-btn:nth-child(2) { background: #2a6; }
+  .ctrl-btn:nth-child(3) { background: #2a6; }
+  .ctrl-btn:nth-child(4) { background: #555; }
+
+  .machine-slot {
+    margin: 0 20px 12px;
+    height: 8px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slot-line {
+    position: absolute;
+    top: 50%; left: -100%;
+    transform: translateY(-50%);
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #fff8, transparent);
+    animation: paperSlide 2.5s ease-in-out infinite;
+  }
+
+  @keyframes paperSlide {
+    0% { left: -60%; }
+    100% { left: 110%; }
+  }
+
+  .machine-tray {
+    margin: 0 30px;
+    background: #222;
+    border: 1px solid #333;
+    height: 40px;
+    border-radius: 0 0 4px 4px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 6px;
+  }
+
+  .tray-papers {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+  }
+
+  .tray-paper {
+    width: 140px;
+    height: 3px;
+    background: var(--white);
+    border-radius: 1px;
+    opacity: 0.9;
+    animation: paperPop 2.5s ease-in-out infinite;
+  }
+
+  .tray-paper:nth-child(2) { animation-delay: 0.15s; width: 130px; }
+  .tray-paper:nth-child(3) { animation-delay: 0.3s; width: 120px; }
+
+  @keyframes paperPop {
+    0%, 80%, 100% { transform: translateY(0); }
+    85% { transform: translateY(-2px); }
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--red);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex;
+    animation: tickerMove 20s linear infinite;
+  }
+
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: var(--white);
+    margin: 0 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .ticker-item::after {
+    content: '✦';
+    font-size: 10px;
+    opacity: 0.6;
+  }
+
+  @keyframes tickerMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* SERVICES */
+  .section {
+    padding: 100px 64px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--red);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1;
+    letter-spacing: 2px;
+    margin-bottom: 60px;
+  }
+
+  /* Services Grid */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .service-card {
+    background: var(--paper2);
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .service-card:hover {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .service-card:hover .service-icon { color: var(--red); }
+  .service-card:hover .service-num { color: #333; }
+  .service-card:hover p { color: #888; }
+
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+  }
+
+  .service-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: var(--ink);
+    transition: color 0.3s;
+  }
+
+  .service-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .service-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--gray);
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+
+  /* PRICING */
+  .pricing-section {
+    background: var(--black);
+    color: var(--white);
+    padding: 100px 64px;
+  }
+
+  .pricing-section .section-title { color: var(--white); }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .price-card {
+    border: 1px solid #2a2a2a;
+    padding: 48px 36px;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+
+  .price-card:hover { border-color: var(--red); }
+
+  .price-card.featured {
+    border-color: var(--red);
+    background: rgba(232,32,15,0.05);
+  }
+
+  .featured-tag {
+    position: absolute;
+    top: 0; right: 0;
+    background: var(--red);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    color: var(--white);
+  }
+
+  .price-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: #888;
+    margin-bottom: 20px;
+  }
+
+  .price-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    color: var(--white);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .price-amount span {
+    font-size: 24px;
+    color: var(--red);
+  }
+
+  .price-unit {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #555;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .price-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+
+  .price-features li {
+    font-size: 14px;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 300;
+  }
+
+  .price-features li::before {
+    content: '—';
+    color: var(--red);
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  /* STATS */
+  .stats-bar {
+    background: var(--paper);
+    border-top: 3px solid var(--border);
+    border-bottom: 3px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .stat-item {
+    padding: 56px 40px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: 2px;
+  }
+
+  .stat-num .accent { color: var(--red); }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 8px;
+  }
+
+  /* ORDER FORM */
+  .order-section {
+    padding: 100px 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .order-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-group label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-bottom: 2px solid var(--ink);
+    padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    border-radius: 0;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--red);
+    border-bottom-color: var(--red);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .order-info h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  .order-info p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--gray);
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  .contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--black);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    color: #666;
+    padding: 60px 64px 40px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid #1f1f1f;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand .nav-logo {
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #555;
+    font-weight: 300;
+    max-width: 260px;
+  }
+
+  .footer-col h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #444;
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+  .footer-col a {
+    color: #555;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--white); }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #333;
+  }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 40px 24px; }
+    .section, .pricing-section { padding: 60px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    .order-section { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="dot"></div>
+    Print<span>Xpress</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#order" class="nav-cta">Get Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Open · Mon–Sat · 9AM to 8PM</div>
+    <h1>
+      YOUR LOCAL
+      <span class="accent">PRINT</span>
+      CENTER
+    </h1>
+    <p class="hero-desc">
+      Black & white copies, color prints, lamination, spiral binding, ID photos, and bulk printing — all under one roof. Fast turnaround, unbeatable price.
+    </p>
+    <div class="hero-btns">
+      <a href="#order" class="btn-primary">Place an Order</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="machine-visual">
+      <div class="machine-body">
+        <div class="machine-top-strip"></div>
+        <div class="machine-screen">
+          <div class="screen-text">● READY TO PRINT ●</div>
+        </div>
+        <div class="machine-controls">
+          <div class="ctrl-btn"></div>
+          <div class="ctrl-btn"></div>
+          <div class="ctrl-btn"></div>
+          <div class="ctrl-btn"></div>
+        </div>
+        <div class="machine-slot"><div class="slot-line"></div></div>
+        <div class="machine-slot" style="margin-top:6px"><div class="slot-line" style="animation-delay:1.2s"></div></div>
+        <div style="height:40px;"></div>
+        <div class="machine-tray">
+          <div class="tray-papers">
+            <div class="tray-paper"></div>
+            <div class="tray-paper"></div>
+            <div class="tray-paper"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="ticker-item">B&W Xerox</div>
+    <div class="ticker-item">Color Print</div>
+    <div class="ticker-item">Lamination</div>
+    <div class="ticker-item">Spiral Binding</div>
+    <div class="ticker-item">ID Photos</div>
+    <div class="ticker-item">Bulk Printing</div>
+    <div class="ticker-item">Scanning</div>
+    <div class="ticker-item">A3 / A4 / Legal</div>
+    <div class="ticker-item">B&W Xerox</div>
+    <div class="ticker-item">Color Print</div>
+    <div class="ticker-item">Lamination</div>
+    <div class="ticker-item">Spiral Binding</div>
+    <div class="ticker-item">ID Photos</div>
+    <div class="ticker-item">Bulk Printing</div>
+    <div class="ticker-item">Scanning</div>
+    <div class="ticker-item">A3 / A4 / Legal</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-label">What We Do</div>
+  <h2 class="section-title">OUR SERVICES</h2>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">🖨️</div>
+      <h3>Xerox & Copying</h3>
+      <p>Black & white or color photocopying on A4, A3, and legal size. Single pages or bulk — done in minutes.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon">🎨</div>
+      <h3>Color Printing</h3>
+      <p>Vibrant, high-resolution color prints from your files. Brochures, flyers, presentations, and more.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon">📄</div>
+      <h3>Lamination</h3>
+      <p>Hot lamination for ID cards, certificates, menus, and important documents. Matte or glossy finish.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-icon">📚</div>
+      <h3>Spiral Binding</h3>
+      <p>Neat and durable spiral binding for project reports, theses, booklets, and presentations.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-icon">📸</div>
+      <h3>ID & Passport Photos</h3>
+      <p>Instant photo prints in passport, stamp, and all standard ID sizes. Printed and cut same-day.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-icon">📡</div>
+      <h3>Scanning & PDF</h3>
+      <p>Scan your documents to high-quality PDF or JPEG. Sent via WhatsApp, email, or USB stick.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-num">12<span class="accent">+</span></div>
+    <div class="stat-label">Years in Business</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:0.1s">
+    <div class="stat-num">500<span class="accent">K</span></div>
+    <div class="stat-label">Pages Printed</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:0.2s">
+    <div class="stat-num">4800<span class="accent">+</span></div>
+    <div class="stat-label">Happy Customers</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:0.3s">
+    <div class="stat-num">30<span class="accent">m</span></div>
+    <div class="stat-label">Avg. Turnaround</div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="section-label" style="color:var(--red)">Transparent Rates</div>
+  <h2 class="section-title">PRICING</h2>
+  <div class="pricing-grid">
+    <div class="price-card reveal">
+      <h3>B&W Copy</h3>
+      <div class="price-amount"><span>₹</span>1</div>
+      <div class="price-unit">per A4 page</div>
+      <ul class="price-features">
+        <li>Single or double-sided</li>
+        <li>A4, A3 & legal sizes</li>
+        <li>Bulk discount available</li>
+        <li>From your file or hard copy</li>
+      </ul>
+      <a href="#order" class="btn-primary" style="display:inline-block;font-size:12px;padding:12px 24px;">Order Now</a>
+    </div>
+    <div class="price-card featured reveal" style="transition-delay:0.1s">
+      <div class="featured-tag">Popular</div>
+      <h3>Color Print</h3>
+      <div class="price-amount"><span>₹</span>10</div>
+      <div class="price-unit">per A4 page</div>
+      <ul class="price-features">
+        <li>Full-color, high resolution</li>
+        <li>Brochures & flyers</li>
+        <li>Photo-quality output</li>
+        <li>Glossy or matte paper</li>
+      </ul>
+      <a href="#order" class="btn-primary" style="display:inline-block;font-size:12px;padding:12px 24px;">Order Now</a>
+    </div>
+    <div class="price-card reveal" style="transition-delay:0.2s">
+      <h3>Lamination</h3>
+      <div class="price-amount"><span>₹</span>15</div>
+      <div class="price-unit">per A4 sheet</div>
+      <ul class="price-features">
+        <li>Hot lamination</li>
+        <li>Matte or glossy finish</li>
+        <li>ID card & stamp sizes too</li>
+        <li>Same-day service</li>
+      </ul>
+      <a href="#order" class="btn-primary" style="display:inline-block;font-size:12px;padding:12px 24px;">Order Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section class="order-section" id="order">
+  <div class="order-info">
+    <div class="section-label">Get Started</div>
+    <h2 class="section-title" style="font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:2px">PLACE YOUR ORDER</h2>
+    <p>Fill in the form and we'll confirm via WhatsApp within 15 minutes. You can also walk in directly — no appointment needed.</p>
+    <ul class="contact-list">
+      <li>
+        <div class="contact-icon">📍</div>
+        <span>123 Main Market Road, Near Bus Stand, Jhargram, WB 721507</span>
+      </li>
+      <li>
+        <div class="contact-icon">📞</div>
+        <span>+91 98765 43210</span>
+      </li>
+      <li>
+        <div class="contact-icon">⏰</div>
+        <span>Mon – Sat: 9:00 AM – 8:00 PM &nbsp;|&nbsp; Sun: 10:00 AM – 4:00 PM</span>
+      </li>
+    </ul>
+  </div>
+  <div class="order-form reveal">
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" placeholder="Ravi Kumar">
+    </div>
+    <div class="form-group">
+      <label>WhatsApp Number</label>
+      <input type="tel" placeholder="+91 98765 43210">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Service Type</label>
+        <select>
+          <option>B&W Xerox Copy</option>
+          <option>Color Printing</option>
+          <option>Lamination</option>
+          <option>Spiral Binding</option>
+          <option>ID / Passport Photo</option>
+          <option>Scanning / PDF</option>
+          <option>Multiple Services</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>No. of Pages / Sets</label>
+        <input type="number" placeholder="e.g. 50" min="1">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Paper Size</label>
+      <select>
+        <option>A4 (Standard)</option>
+        <option>A3</option>
+        <option>Legal / Foolscap</option>
+        <option>Not sure / Multiple</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Additional Notes</label>
+      <textarea placeholder="e.g. Double-sided, 3 copies each, glossy paper for color pages…"></textarea>
+    </div>
+    <button class="btn-primary" style="align-self:flex-start;margin-top:8px" onclick="alert('Order received! We will WhatsApp you shortly. Thank you! 🙏')">
+      Submit Order →
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo" style="font-size:22px">
+        <div class="dot"></div>
+        Print<span>Xpress</span>
+      </div>
+      <p>Your trusted local print and xerox center. Fast, affordable, and high-quality printing services since 2012.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Xerox & Copying</a></li>
+        <li><a href="#">Color Printing</a></li>
+        <li><a href="#">Lamination</a></li>
+        <li><a href="#">Spiral Binding</a></li>
+        <li><a href="#">ID Photos</a></li>
+        <li><a href="#">Scanning</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Bulk Orders</a></li>
+        <li><a href="#">File Formats</a></li>
+        <li><a href="#">Turnaround Time</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">WhatsApp Us</a></li>
+        <li><a href="#">Call Us</a></li>
+        <li><a href="#">Location / Map</a></li>
+        <li><a href="#">Place an Order</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 PrintXpress · All rights reserved</div>
+    <div style="color:#2a2a2a">Built for local businesses by <span style="color:#e8200f">WebCraft Studio</span></div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
